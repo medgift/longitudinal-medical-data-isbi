@@ -52,7 +52,7 @@ INTRO_P1 = (
 INTRO_P2 = (
     "This workshop aims to bridge the gap between advanced computational engineering "
     "and clinical translation in temporal data analysis, with a strong focus on "
-    "longitudinal bioimaging such as MRI, CT, PET or microscopy. We will invite "
+    "longitudinal bioimaging such as MRI, CT, PET or microscopy. We invite "
     "contributions focusing on novel temporal representation learning, predictive "
     "modeling of disease trajectories, segmentation and lesion tracking, "
     "self-supervised representation learning for serial data, continuous-time "
@@ -77,7 +77,7 @@ GUIDELINE_1 = (
 )
 GUIDELINE_2 = (
     "We welcome original research papers of up to 4 pages in the official IEEE ISBI "
-    "format, plus one page for references. Formatting instructions and templates: "
+    "format, references included. Formatting instructions and templates: "
     "ISBI 2027 author instructions."
 )
 GUIDELINE_2_SUB = [
@@ -98,7 +98,7 @@ TOPICS_LEAD = (
 TOPICS = [
     ("Spatiotemporal quantification",
      "longitudinal lesion detection, semantic segmentation, differential morphometry, "
-     "and automated tracking of structural anomalies over time."),
+     "and automated tracking of normal and pathological structural changes over time."),
     ("Temporal representation learning",
      "self-supervised paradigms for serial data, contrastive learning tailored for "
      "patient-specific baselines, and robust architectures for handling missing or "
@@ -143,6 +143,15 @@ ORGANIZERS = [
             "on AI for Health within the EPFL AI Center, and Executive Director of the "
             "National AI Initiative for Precision Oncology (NAIPO). ELLIS Scholar and "
             "IEEE Senior Member."
+        ),
+    },
+    {
+        "name": "Vincent Andrearczyk",
+        "slug": "vincent-andrearczyk",
+        "initials": "VA",
+        "role_parts": ["Senior Researcher", "HES-SO"],
+        "bio": (
+            "Dr. Vincent Andrearczyk received a double Masters degree in electronics and signal processing from INP-ENSEEIHT, France and Dublin City University, in 2012 and 2013 respectively. He completed his PhD degree on deep learning for texture and dynamic texture analysis at Dublin City University in 2017. He is currently a senior researcher at the University of Applied Sciences and Arts Western Switzerland with a research focus on medical imaging and model interpretability."
         ),
     },
 ]
@@ -743,7 +752,7 @@ class TestOrganizers(SiteTestCase):
         containers = org.find_all(cls="team-container")
         self.assertEqual(len(containers), 1, "#organizers needs one .team-container")
         members = containers[0].find_all(cls="team-member")
-        self.assertEqual(len(members), 2, "expected exactly 2 .team-member cards")
+        self.assertEqual(len(members), len(ORGANIZERS), "expected one .team-member card per organizer")
         return members
 
     def card_for(self, person):
