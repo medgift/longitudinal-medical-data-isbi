@@ -57,7 +57,7 @@ The page has no JavaScript, so it can't detect image files on its own. When you 
   - In dark mode, logos sit on a white backing, so dark logos stay readable.
   - If the row has no logos, remove the `.partners` row and leave `<!-- TODO: partner logos -->` in its place.
 - **Organizer photos:** `img/organizers/<slug>.jpg`, square, about 300 × 300 px or larger.
-  - Slugs: `adrien-depeursinge`, `dorina-thanou`.
+  - Slugs: `adrien-depeursinge`, `dorina-thanou`, `vincent-andrearczyk`.
   - Without a photo, the card shows a circle with the person's initials: `<div class="photo">AD</div>`.
 - **Banner photo:** `img/lausanne-banner.jpg`, set as a CSS background of `.banner` under a dark overlay (`--banner-overlay-top` / `--banner-overlay-bottom`). It's the site owner's own photo, so no credit is needed.
   - To replace it: crop to about 3:1, resize to 1920–2560 px wide, save as a progressive JPEG of 350 KB or less, and strip all metadata (EXIF/XMP: camera, date, location).
