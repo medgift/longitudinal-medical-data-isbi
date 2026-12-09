@@ -81,14 +81,14 @@ GUIDELINE_2 = (
     "ISBI 2027 author instructions."
 )
 GUIDELINE_2_SUB = [
-    "Papers must be anonymized and uploaded as a single PDF.",
+    "Papers are uploaded as a single PDF. Review is single-blind, following ISBI 2027: papers are not anonymized.",
     "Posting papers on preprint servers such as arXiv is permitted.",
 ]
 GUIDELINE_3 = (
     "Accepted papers will be presented as orals or posters. At least one author must "
     "register for ISBI 2027 and present in person."
 )
-GUIDELINE_4 = "Accepted papers will be published in the ISBI 2027 conference proceedings."
+GUIDELINE_4 = "Accepted papers will be published in IEEE Xplore."
 
 TOPICS_LEAD = (
     "We invite submissions on topics related to longitudinal medical image analysis, "

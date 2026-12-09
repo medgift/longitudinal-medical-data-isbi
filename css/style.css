@@ -248,11 +248,21 @@ main li { margin-bottom: 0.4rem; }
 .team-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 2rem;
+  column-gap: 2rem;
   margin-top: 1.5rem;
 }
 
-.team-member { text-align: center; }
+/* Each card spans the container's rows (photo, name, role, bio) through subgrid,
+   so names, roles and bios line up across cards even when a role wraps. */
+.team-member {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+  text-align: center;
+  margin-bottom: 2rem;
+}
 
 .photo {
   width: 150px;
