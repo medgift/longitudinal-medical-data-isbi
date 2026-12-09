@@ -81,7 +81,7 @@ GUIDELINE_2 = (
     "ISBI 2027 author instructions."
 )
 GUIDELINE_2_SUB = [
-    "Papers must be anonymized and uploaded as a single PDF.",
+    "Papers are uploaded as a single PDF. Review is single-blind, following ISBI 2027: papers are not anonymized.",
     "Posting papers on preprint servers such as arXiv is permitted.",
 ]
 GUIDELINE_3 = (
