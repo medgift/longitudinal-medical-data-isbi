@@ -88,7 +88,7 @@ GUIDELINE_3 = (
     "Accepted papers will be presented as orals or posters. At least one author must "
     "register for ISBI 2027 and present in person."
 )
-GUIDELINE_4 = "Accepted papers will be published in the ISBI 2027 conference proceedings."
+GUIDELINE_4 = "Accepted papers will be published in IEEE Xplore."
 
 TOPICS_LEAD = (
     "We invite submissions on topics related to longitudinal medical image analysis, "
