@@ -1,6 +1,6 @@
 # Longitudinal Medical Data Analysis @ ISBI 2027
 
-Website of the **Longitudinal Medical Data Analysis** workshop at IEEE ISBI 2027 (May 25, 2027, Lausanne). Live at **https://medgift.github.io/longitudinal-medical-data-isbi/**. It's a single static page served by GitHub Pages from the `medgift` organization, with no build step, no JavaScript and no third-party requests: fonts and images are served from the repo.
+Website of the **Longitudinal Medical Data Analysis** workshop at IEEE ISBI 2027 (May 25, 2027 (to be confirmed), Lausanne). Live at **https://medgift.github.io/longitudinal-medical-data-isbi/**. It's a single static page served by GitHub Pages from the `medgift` organization, with no build step, no JavaScript and no third-party requests: fonts and images are served from the repo.
 
 ## Structure
 

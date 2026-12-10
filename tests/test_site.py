@@ -37,7 +37,7 @@ NAV_LINKS = [
 
 TITLE = "Longitudinal Medical Data Analysis @ ISBI 2027"
 H1 = "Longitudinal Medical Data Analysis"
-SUBTITLE = "Workshop at IEEE ISBI 2027 · May 25, 2027 · Lausanne, Switzerland"
+SUBTITLE = "Workshop at IEEE ISBI 2027 · May 25, 2027 (to be confirmed) · Lausanne, Switzerland"
 
 INTRO_P1 = (
     "Understanding disease as a dynamic process requires models that capture how "
@@ -68,7 +68,7 @@ DATES = [
     "Review Period: January 27 – February 16, 2027",
     "Paper Acceptance Notification: February 23, 2027",
     "Camera Ready: March 9, 2027, 23:59 AoE",
-    "Workshop: May 25, 2027, Lausanne",
+    "Workshop: May 25, 2027 (to be confirmed), Lausanne",
 ]
 
 GUIDELINE_1 = (
