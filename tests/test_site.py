@@ -63,7 +63,7 @@ INTRO_P2 = (
 DEADLINE_HEAD = "Submission Deadline: January 26, 2027, 23:59 AoE"
 DEADLINE_NOTE = "Set by ISBI 2027 for all workshops. No extensions."
 DATES = [
-    "Submission Portal Opens: December 1, 2026",
+    "Submission Portal Opens: January 8, 2027",
     DEADLINE_HEAD,  # followed by DEADLINE_NOTE
     "Review Period: January 27 – February 16, 2027",
     "Paper Acceptance Notification: February 23, 2027",
