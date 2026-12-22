@@ -76,11 +76,11 @@ GUIDELINE_1 = (
     "Submissions and reviews are managed through OpenReview. The submission portal "
     "opens on January 8, 2027."
 )
-GUIDELINE_MODERATION = "OpenReview's moderation policy for newly created profiles:"
-GUIDELINE_MODERATION_SUB = [
-    "New profiles created without an institutional email will go through a moderation process.",
-    "New profiles created with an institutional email will be activated automatically.",
-]
+GUIDELINE_ACCOUNT = (
+    "To submit a paper, all authors must have a valid and updated OpenReview account. "
+    "Please notice that new accounts created without an institutional email will go "
+    "through a moderation process that can take some time."
+)
 GUIDELINE_2 = (
     "We welcome original research papers of up to 4 pages in the official IEEE ISBI "
     "format, references included. Formatting instructions and templates: "
@@ -682,13 +682,12 @@ class TestCallForPapers(SiteTestCase):
         items = _top_items(lst)
         self.assertEqual(len(items), 5, "Guidelines must have 5 top-level items")
         texts = [li.text(skip=("ul", "ol")) for li in items]
-        self.assertEqual(texts, [GUIDELINE_1, GUIDELINE_MODERATION, GUIDELINE_2,
+        self.assertEqual(texts, [GUIDELINE_1, GUIDELINE_ACCOUNT, GUIDELINE_2,
                                  GUIDELINE_3, GUIDELINE_4])
-        for item, expected in ((items[1], GUIDELINE_MODERATION_SUB), (items[2], GUIDELINE_2_SUB)):
-            sub = item.find(("ul", "ol"))
-            self.assertIsNotNone(sub, "guideline must have a nested list: %r" % item.text())
-            self.assertEqual([li.text() for li in _top_items(sub)], expected)
-        for other in (items[0], items[3], items[4]):
+        sub = items[2].find(("ul", "ol"))
+        self.assertIsNotNone(sub, "third guideline must have a nested list")
+        self.assertEqual([li.text() for li in _top_items(sub)], GUIDELINE_2_SUB)
+        for other in (items[0], items[1], items[3], items[4]):
             self.assertIsNone(other.find(("ul", "ol")), "unexpected nested list")
 
     def test_guidelines_link_to_isbi_author_instructions(self):
