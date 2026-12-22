@@ -22,6 +22,7 @@ CSS = ROOT / "css" / "style.css"
 ISBI_URL = "https://biomedicalimaging.org/2027/"
 ISBI_WORKSHOPS_URL = "https://biomedicalimaging.org/2027/workshops/"
 ISBI_PAPERS_URL = "https://biomedicalimaging.org/2027/papers/"
+OPENREVIEW_URL = "https://openreview.net/group?id=IEEE.org/ISBI/2027/Workshop/LMDA"
 
 SECTION_IDS = ["top", "intro", "cfp", "speakers", "schedule", "organizers", "contact"]
 
@@ -36,7 +37,7 @@ NAV_LINKS = [
 ]
 
 TITLE = "Longitudinal Medical Data Analysis @ ISBI 2027"
-H1 = "Longitudinal Medical Data Analysis"
+H1 = "LMDA 2027: Longitudinal Medical Data Analysis"
 SUBTITLE = "Workshop at IEEE ISBI 2027 · May 25, 2027 (to be confirmed) · Lausanne, Switzerland"
 
 INTRO_P1 = (
@@ -72,9 +73,14 @@ DATES = [
 ]
 
 GUIDELINE_1 = (
-    "Submissions and reviews are managed through OpenReview. The submission link "
-    "will be posted here when the portal opens."
+    "Submissions and reviews are managed through OpenReview. The submission portal "
+    "opens on January 8, 2027."
 )
+GUIDELINE_MODERATION = "OpenReview's moderation policy for newly created profiles:"
+GUIDELINE_MODERATION_SUB = [
+    "New profiles created without an institutional email will go through a moderation process.",
+    "New profiles created with an institutional email will be activated automatically.",
+]
 GUIDELINE_2 = (
     "We welcome original research papers of up to 4 pages in the official IEEE ISBI "
     "format, references included. Formatting instructions and templates: "
@@ -674,30 +680,33 @@ class TestCallForPapers(SiteTestCase):
         lst = _list_after(cfp, guide)
         self.assertIsNotNone(lst, "no list after Guidelines")
         items = _top_items(lst)
-        self.assertEqual(len(items), 4, "Guidelines must have 4 top-level items")
+        self.assertEqual(len(items), 5, "Guidelines must have 5 top-level items")
         texts = [li.text(skip=("ul", "ol")) for li in items]
-        self.assertEqual(texts, [GUIDELINE_1, GUIDELINE_2, GUIDELINE_3, GUIDELINE_4])
-        sub = items[1].find(("ul", "ol"))
-        self.assertIsNotNone(sub, "second guideline must have a nested list")
-        self.assertEqual([li.text() for li in _top_items(sub)], GUIDELINE_2_SUB)
-        for other in (items[0], items[2], items[3]):
+        self.assertEqual(texts, [GUIDELINE_1, GUIDELINE_MODERATION, GUIDELINE_2,
+                                 GUIDELINE_3, GUIDELINE_4])
+        for item, expected in ((items[1], GUIDELINE_MODERATION_SUB), (items[2], GUIDELINE_2_SUB)):
+            sub = item.find(("ul", "ol"))
+            self.assertIsNotNone(sub, "guideline must have a nested list: %r" % item.text())
+            self.assertEqual([li.text() for li in _top_items(sub)], expected)
+        for other in (items[0], items[3], items[4]):
             self.assertIsNone(other.find(("ul", "ol")), "unexpected nested list")
 
     def test_guidelines_link_to_isbi_author_instructions(self):
         cfp = self.cfp()
         guide = _heading(cfp, "Guidelines")
         self.assertIsNotNone(guide)
-        item = _top_items(_list_after(cfp, guide))[1]
+        item = _top_items(_list_after(cfp, guide))[2]
         links = [(a.text(), a.attrs.get("href")) for a in item.find_all("a")]
         self.assertIn(("ISBI 2027 author instructions", ISBI_PAPERS_URL), links)
 
-    def test_openreview_placeholder_marked_with_todo(self):
-        self.assertIn("<!-- TODO: OpenReview URL -->", self.site.raw)
-        self.assertIn("TODO: OpenReview URL", self.site.comments_in(self.cfp()),
-                      "OpenReview TODO comment must be inside #cfp")
-        hrefs = [a.attrs.get("href", "") for a in self.site.root.find_all("a")]
-        self.assertFalse([h for h in hrefs if "openreview.net" in h.lower()],
-                         "no OpenReview URL is known yet; do not invent one")
+    def test_first_guideline_links_to_openreview(self):
+        self.assertNotIn("TODO: OpenReview URL", self.site.raw)
+        cfp = self.cfp()
+        guide = _heading(cfp, "Guidelines")
+        self.assertIsNotNone(guide)
+        item = _top_items(_list_after(cfp, guide))[0]
+        links = [(a.text(), a.attrs.get("href")) for a in item.find_all("a")]
+        self.assertEqual(links, [("OpenReview", OPENREVIEW_URL)])
 
     def test_topics_lead_and_six_bold_topics(self):
         cfp = self.cfp()
